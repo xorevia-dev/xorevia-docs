@@ -5,7 +5,7 @@
 
 [English](README.md) | 简体中文
 
-Xorevia 框架的**文档站**，发布于 <https://xorevia.cool>：Next.js 静态导出（约 37 万字符、140 页中英双语——每个配置键、feature 开关与组件 crate 都从源码生成），由一个小型独立 Rust 宿主托管。
+Xorevia 框架的**文档站**，发布于 <https://docs.xorevia.net>：Next.js 静态导出（约 37 万字符、140 页中英双语——每个配置键、feature 开关与组件 crate 都从源码生成），由一个小型独立 Rust 宿主托管。
 
 > 本仓库通过相对路径 path 依赖 [xorevia-lyra](https://github.com/xorevia-dev/xorevia-lyra) 与 [xorevia-core](https://github.com/xorevia-dev/xorevia-core)——见下方克隆要求。
 

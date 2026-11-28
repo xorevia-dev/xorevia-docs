@@ -5,7 +5,7 @@
 
 English | [简体中文](README_ZH.md)
 
-The **documentation site** of the Xorevia framework, published at <https://xorevia.cool>: a Next.js static export (≈370k characters, ~140 pages of bilingual content — every config key, feature flag and component crate is generated from the source) hosted by a small standalone Rust server.
+The **documentation site** of the Xorevia framework, published at <https://docs.xorevia.net>: a Next.js static export (≈370k characters, ~140 pages of bilingual content — every config key, feature flag and component crate is generated from the source) hosted by a small standalone Rust server.
 
 > This repo depends on [xorevia-lyra](https://github.com/xorevia-dev/xorevia-lyra) and [xorevia-core](https://github.com/xorevia-dev/xorevia-core) through relative path dependencies — see the clone requirement below.
 
