@@ -1,0 +1,99 @@
+name: Build arm32 (linux)
+
+# 交叉编译文档站宿主到 linux arm32：musl 静态版（谁都能跑）+ gnueabihf 动态版。
+# workflow_dispatch 可手动触发下载 Artifacts；打 `docs-v*` 标签自动挂 Release。
+# 交叉 C 编译器用 cargo-zigbuild（zig 充当 CC/链接器，ring 的 C 代码照常编译）；
+# 三仓并列 checkout（server path 依赖 ../../xorevia-lyra 与 ../../xorevia-core）。
+on:
+  workflow_dispatch:
+  push:
+    tags: ["docs-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - target: armv7-unknown-linux-musleabihf
+            flavor: arm32_musl
+          - target: armv7-unknown-linux-gnueabihf
+            flavor: arm32_gnueabihf
+            apt: gcc-arm-linux-gnueabihf
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: xorevia-docs
+      - uses: actions/checkout@v4
+        with:
+          repository: xorevia-dev/xorevia-lyra
+          ref: main
+          path: xorevia-lyra
+      - uses: actions/checkout@v4
+        with:
+          repository: xorevia-dev/xorevia-core
+          ref: main
+          path: xorevia-core
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Install cross linker (gnueabihf)
+        if: matrix.apt
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}
+      - name: Install cargo-zigbuild (musl)
+        if: '!matrix.apt'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-zigbuild
+      - name: Install zig for cargo-zigbuild
+        if: '!matrix.apt'
+        uses: mlugg/setup-zig@v1
+        with:
+          version: 0.13.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: xorevia-docs/server
+      - name: Build
+        working-directory: xorevia-docs/server
+        run: |
+          if [ -n "${{ matrix.apt }}" ]; then
+            CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc \
+              cargo build --release -p xorevia-docs-server --target ${{ matrix.target }}
+          else
+            cargo zigbuild --release -p xorevia-docs-server --target ${{ matrix.target }}
+          fi
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p pkg
+          cp "xorevia-docs/server/target/${{ matrix.target }}/release/xorevia-docs-server" pkg/
+          cp xorevia-docs/README.md xorevia-docs/LICENSE pkg/
+          tar -czf "xorevia-docs-server-${{ github.ref_name }}-linux_${{ matrix.flavor }}.tar.gz" -C pkg .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.flavor }}
+          path: xorevia-docs-server-*.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: dist
+      - name: sha256 checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum *.tar.gz > xorevia-docs-checksums-sha256.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/xorevia-docs-checksums-sha256.txt
+          generate_release_notes: true
