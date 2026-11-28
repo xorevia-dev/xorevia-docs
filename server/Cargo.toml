@@ -1,0 +1,33 @@
+[package]
+name = "xorevia-docs-server"
+version = "0.0.1-alpha.1"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+description = "Xorevia 文档站宿主：独立 Cargo 项目，以 path 依赖引用 Xorevia 内嵌包，托管 Next.js 静态导出产物"
+
+# 独立工作区：文档站是**另一个项目**，依赖内嵌版发行版（../../xorevia-lyra/apps/app-lyra），
+# 共用框架与业务层在 ../../xorevia-core；本 server 不被任何父工作区收编。
+[workspace]
+
+# 独立 workspace 不会继承主 workspace 的 lints，必须自己声明 + 在 package 上引用，
+# 否则可部署的文档站宿主就成了全仓 `unsafe_code = "forbid"` 硬约束的盲区。
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[lints]
+workspace = true
+
+[dependencies]
+# 内嵌包：交出装配好的 App，进程形态（main / runtime / 信号）由本宿主决定。
+xorevia-app-lyra = { path = "../../xorevia-lyra/apps/app-lyra" }
+# 门面（Lite 预设）：ServeDir / SpaMode 等静态引擎类型从这里取。
+# 依赖键改名成 xorevia，与业务侧写法一致；default features 提供 static-engine。
+xorevia = { package = "xorevia-lite", path = "../../xorevia-core/crates/xorevia-lite" }
+tokio = { version = "1", features = ["rt-multi-thread", "signal", "macros"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "unwind"   # CatchPanic 依赖 unwind 做每请求隔离，不可改
