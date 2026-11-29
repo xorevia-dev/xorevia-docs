@@ -7,8 +7,7 @@ license = "MIT"
 publish = false
 description = "Xorevia 文档站宿主：独立 Cargo 项目，只依赖 crates.io 上的 xorevia-lite，托管 Next.js 静态导出产物"
 
-# 独立工作区：文档站是**另一个项目**，依赖内嵌版发行版（../../xorevia-lyra/apps/app-lyra），
-# 共用框架与业务层在 ../../xorevia-core；本 server 不被任何父工作区收编。
+# 独立工作区：文档站是**另一个项目**，框架依赖来自 crates.io；本 server 不被任何父工作区收编。
 [workspace]
 
 # 独立 workspace 不会继承主 workspace 的 lints，必须自己声明 + 在 package 上引用，
@@ -20,8 +19,8 @@ unsafe_code = "forbid"
 workspace = true
 
 [dependencies]
-# 内嵌包：交出装配好的 App，进程形态（main / runtime / 信号）由本宿主决定。
-# 门面（Lite 预设）：ServeDir / SpaMode 等静态引擎类型从 crates.io 取。
+# 门面（Lite 预设）：App / ServeDir / SpaMode 都从 crates.io 取，
+# 进程形态（main / runtime / 信号）由本宿主决定。
 xorevia = { package = "xorevia-lite", version = "0.0.1-alpha.2", features = ["static-engine"] }
 tokio = { version = "1", features = ["rt-multi-thread", "signal", "macros"] }
 
