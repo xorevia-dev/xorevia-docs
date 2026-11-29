@@ -1,7 +1,7 @@
 //! Xorevia 文档站宿主：一个**独立项目**，只依赖 crates.io 上的框架门面 `xorevia-lite`。
 //!
-//! 这里是独立工作区，自己持有 `main`、tokio runtime 与信号处理；不引入任何业务发行版，
-//! 只把静态站点交给框架自己的 `ServeDir`。
+//! 这里是独立工作区，自己持有 `main`、tokio runtime 与信号处理；不引入任何业务发行版。
+//! `build.rs` 把 `../out` 的静态导出编译进二进制，部署时无需携带站点目录。
 //!
 //! 为什么不用独立版：独立版会读 `config.toml`，而文档站只需要"一个静态根 + 一个监听地址"。
 //!
@@ -10,11 +10,13 @@
 //! 用法：
 //! ```bash
 //! cd docs && npm run build          # Next.js 静态导出到 docs/out/
-//! cd server && cargo run --release  # → http://127.0.0.1:8099
-//! cargo run --release -- --addr 0.0.0.0:8099 --dir ../out
+//! cd server && cargo run --release  # → http://127.0.0.1:53583（前端已编进二进制）
+//! cargo run --release -- --addr 0.0.0.0:8099
 //! ```
 
-use std::path::PathBuf;
+use std::sync::Arc;
+
+include!(concat!(env!("OUT_DIR"), "/embedded_frontend.rs"));
 
 
 /// 默认监听地址：50000-60000 段内随机选定（避开 Windows 排除段 50000-50059）。
@@ -23,17 +25,13 @@ const DEFAULT_ADDR: &str = "127.0.0.1:53583";
 
 fn main() {
     let mut addr = DEFAULT_ADDR.to_string();
-    // 相对本 crate 清单解析（docs/server → ../out = docs/out），不依赖当前工作目录：
-    // 宿主可能从任意目录启动，用 cwd 会静默指向错误位置（表现为"全站 404"）。
-    let mut dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../out");
 
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--addr" => addr = args.next().expect("--addr 需要一个值"),
-            "--dir" => dir = PathBuf::from(args.next().expect("--dir 需要一个值")),
             "--help" | "-h" => {
-                println!("用法: xorevia-docs-server [--addr <host:port>] [--dir <静态导出目录>]");
+                println!("用法: xorevia-docs-server [--addr <host:port>]");
                 return;
             }
             other => {
@@ -43,15 +41,6 @@ fn main() {
         }
     }
 
-    // 产物缺失时立刻失败并说清怎么补，而不是起一个全站 404 的服务让人猜。
-    if !dir.is_dir() {
-        eprintln!(
-            "找不到静态导出目录 {}；先在 docs/ 执行 `npm run build`",
-            dir.display()
-        );
-        std::process::exit(1);
-    }
-
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .thread_name("xorevia-docs")
@@ -59,8 +48,9 @@ fn main() {
         .expect("tokio runtime 可构建");
 
     runtime.block_on(async move {
+        let fs = Arc::new(xorevia::static_files::EmbeddedFs::from_static(&XOREVIA_FRONTEND_ASSETS));
         let engine = xorevia::static_files::ServeDir::new()
-            .dir("/", &dir)
+            .embedded_dir("/", fs)
             .exclude_prefix("/api")
             .spa_mode(xorevia::SpaMode::NotFound)
             .precompressed(true)
