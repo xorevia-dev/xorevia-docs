@@ -1,17 +1,11 @@
-//! Xorevia 文档站宿主：一个**独立项目**，以 path 依赖引用 Xorevia 内嵌包。
+//! Xorevia 文档站宿主：一个**独立项目**，只依赖 crates.io 上的框架门面 `xorevia-lite`。
 //!
-//! 它是独立工作区：内嵌版在 `../../xorevia-lyra/apps/app-lyra`，共用代码在 `../../xorevia-core`。
-//! 这里自己持有 `main`、tokio runtime 与信号处理——内嵌包只交出装配好的 `App`。
+//! 这里是独立工作区，自己持有 `main`、tokio runtime 与信号处理；不引入任何业务发行版，
+//! 只把静态站点交给框架自己的 `ServeDir`。
 //!
 //! 为什么不用独立版：独立版会读 `config.toml`，而文档站只需要"一个静态根 + 一个监听地址"。
 //!
-//! 为什么必须关掉面板与 MCP：`/api/panel/**` 只有**回环闸门**、没有令牌鉴权。
-//! 文档站通常绑非回环地址，默认开着等于把运维面交出去；同机反代也拦不住
-//! （代理的直连对端仍是回环）。
-//!
 //! 为什么用 `SpaMode::NotFound`：文档站是**多页站**，未知路径必须 404，不能回壳页。
-//! 共享层 `StaticMode::Enabled` 硬编码 `Index`（面板是 SPA，那样才对），
-//! 所以这里用 `Disabled` + 自挂 `ServeDir`。
 //!
 //! 用法：
 //! ```bash
@@ -22,7 +16,6 @@
 
 use std::path::PathBuf;
 
-use xorevia_app_lyra::{AppState, AssemblyConfig, StaticMode, build_with};
 
 /// 默认监听地址：50000-60000 段内随机选定（避开 Windows 排除段 50000-50059）。
 /// 落在 Hyper-V/WinNAT 排除段里 bind 报 WSAEACCES(10013) 而不是"端口占用"。
@@ -59,12 +52,6 @@ fn main() {
         std::process::exit(1);
     }
 
-    let gov = AssemblyConfig {
-        panel_enabled: Some(false),
-        mcp_enabled: Some(false),
-        ..Default::default()
-    };
-
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .thread_name("xorevia-docs")
@@ -79,7 +66,7 @@ fn main() {
             .precompressed(true)
             .dir_listing(false);
 
-        let app = build_with(AppState::new(), StaticMode::Disabled, "xorevia-docs", &gov)
+        let app = xorevia::App::new()
             .serve_engine(engine, "/")
             .listen_str(&addr)
             .expect("监听地址可解析");
@@ -87,7 +74,7 @@ fn main() {
         // 绑定发生在 run() 里，此刻 bound_addresses() 还是空的，只报请求的地址。
         println!("Xorevia 文档站启动于 http://{addr}");
 
-        // 停机由宿主决定：内嵌包不监听信号，宿主必须自己触发排空，
+        // 停机由宿主决定：框架不监听信号，宿主必须自己触发排空，
         // 否则在途请求会被直接 abort。
         let shutdown = app.shutdown();
         tokio::spawn(async move {

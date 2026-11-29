@@ -3,127 +3,10 @@
 version = 4
 
 [[package]]
-name = "adler2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
-
-[[package]]
-name = "alloc-no-stdlib"
-version = "3.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2fb6cfd47bf496ff64095c20eaba0c201404ee38714d4142fcfa1dc334fcc7a"
-
-[[package]]
-name = "alloc-stdlib"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
-dependencies = [
- "alloc-no-stdlib",
-]
-
-[[package]]
-name = "base64"
-version = "0.23.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
-
-[[package]]
-name = "block-buffer"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
-name = "brotli"
-version = "9.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05e0144f854f7cfbc157229554c4a9580b8a653448e2bab608022ee0398a07dc"
-dependencies = [
- "alloc-no-stdlib",
- "alloc-stdlib",
- "brotli-decompressor",
-]
-
-[[package]]
-name = "brotli-decompressor"
-version = "6.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75c74c9c51b9140663e196b5fb88bc94c334d7a497c8311cb759d8557874747f"
-dependencies = [
- "alloc-no-stdlib",
- "alloc-stdlib",
-]
-
-[[package]]
 name = "bytes"
 version = "1.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-
-[[package]]
-name = "cc"
-version = "1.11.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
-dependencies = [
- "find-msvc-tools",
- "shlex",
-]
-
-[[package]]
-name = "cfg-if"
-version = "1.0.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-
-[[package]]
-name = "const-oid"
-version = "0.10.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
-
-[[package]]
-name = "cpufeatures"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "crc32fast"
-version = "1.5.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b929dd2a135771f40afabd1073f85eed59c800b7c61901e5c254270497dad64"
-dependencies = [
- "cfg-if",
-]
-
-[[package]]
-name = "crypto-common"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
-name = "digest"
-version = "0.11.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
-dependencies = [
- "block-buffer",
- "const-oid",
- "crypto-common",
-]
 
 [[package]]
 name = "errno"
@@ -132,54 +15,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "find-msvc-tools"
-version = "0.1.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
-
-[[package]]
-name = "flate2"
-version = "1.1.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
-dependencies = [
- "crc32fast",
- "miniz_oxide",
-]
-
-[[package]]
-name = "getrandom"
-version = "0.2.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
-dependencies = [
- "cfg-if",
- "libc",
- "wasi",
-]
-
-[[package]]
-name = "getrandom"
-version = "0.4.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
-dependencies = [
- "cfg-if",
- "libc",
- "r-efi",
-]
-
-[[package]]
-name = "hybrid-array"
-version = "0.4.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
-dependencies = [
- "typenum",
+ "windows-sys",
 ]
 
 [[package]]
@@ -195,26 +31,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
-name = "log"
-version = "0.4.35"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
-
-[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "miniz_oxide"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c"
-dependencies = [
- "adler2",
- "simd-adler32",
-]
 
 [[package]]
 name = "mio"
@@ -224,14 +44,8 @@ checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
 dependencies = [
  "libc",
  "wasi",
- "windows-sys 0.61.2",
+ "windows-sys",
 ]
-
-[[package]]
-name = "once_cell"
-version = "1.21.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "pin-project-lite"
@@ -255,61 +69,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
 dependencies = [
  "proc-macro2",
-]
-
-[[package]]
-name = "r-efi"
-version = "6.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
-
-[[package]]
-name = "ring"
-version = "0.17.14"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
-dependencies = [
- "cc",
- "cfg-if",
- "getrandom 0.2.17",
- "libc",
- "untrusted",
- "windows-sys 0.52.0",
-]
-
-[[package]]
-name = "rustls"
-version = "0.23.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
-dependencies = [
- "log",
- "once_cell",
- "ring",
- "rustls-pki-types",
- "rustls-webpki",
- "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "rustls-pki-types"
-version = "1.16.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
-dependencies = [
- "zeroize",
-]
-
-[[package]]
-name = "rustls-webpki"
-version = "0.103.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
-dependencies = [
- "ring",
- "rustls-pki-types",
- "untrusted",
 ]
 
 [[package]]
@@ -356,23 +115,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sha1"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
-dependencies = [
- "cfg-if",
- "cpufeatures",
- "digest",
-]
-
-[[package]]
-name = "shlex"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
-
-[[package]]
 name = "signal-hook-registry"
 version = "1.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -383,26 +125,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "simd-adler32"
-version = "0.3.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea"
-
-[[package]]
 name = "socket2"
 version = "0.6.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys",
 ]
-
-[[package]]
-name = "subtle"
-version = "2.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "syn"
@@ -428,7 +158,7 @@ dependencies = [
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "windows-sys 0.61.2",
+ "windows-sys",
 ]
 
 [[package]]
@@ -443,32 +173,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "tokio-rustls"
-version = "0.26.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
-dependencies = [
- "rustls",
- "tokio",
-]
-
-[[package]]
-name = "typenum"
-version = "1.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-
-[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "untrusted"
-version = "0.9.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "wasi"
@@ -484,15 +192,6 @@ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
 
 [[package]]
 name = "windows-sys"
-version = "0.52.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
-dependencies = [
- "windows-targets",
-]
-
-[[package]]
-name = "windows-sys"
 version = "0.61.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
@@ -501,104 +200,34 @@ dependencies = [
 ]
 
 [[package]]
-name = "windows-targets"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
-dependencies = [
- "windows_aarch64_gnullvm",
- "windows_aarch64_msvc",
- "windows_i686_gnu",
- "windows_i686_gnullvm",
- "windows_i686_msvc",
- "windows_x86_64_gnu",
- "windows_x86_64_gnullvm",
- "windows_x86_64_msvc",
-]
-
-[[package]]
-name = "windows_aarch64_gnullvm"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
-
-[[package]]
-name = "windows_aarch64_msvc"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
-
-[[package]]
-name = "windows_i686_gnu"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
-
-[[package]]
-name = "windows_i686_gnullvm"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
-
-[[package]]
-name = "windows_i686_msvc"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
-
-[[package]]
-name = "windows_x86_64_gnu"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
-
-[[package]]
-name = "windows_x86_64_gnullvm"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
-
-[[package]]
-name = "windows_x86_64_msvc"
-version = "0.52.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
-
-[[package]]
 name = "xorevia"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbec4ea4a542598d74c575cf1c28eacf349eb9c495a59c053e088adc2c532273"
 dependencies = [
  "bytes",
  "memchr",
  "serde",
  "serde_json",
  "tokio",
- "xorevia-compress",
  "xorevia-core",
- "xorevia-cors",
  "xorevia-guard",
- "xorevia-gunzip",
  "xorevia-handler",
- "xorevia-mcp",
  "xorevia-middleware",
- "xorevia-panel",
- "xorevia-ratelimit",
  "xorevia-regex",
  "xorevia-router",
  "xorevia-rt",
  "xorevia-secure",
- "xorevia-sse",
  "xorevia-static",
  "xorevia-telemetry",
- "xorevia-tls",
- "xorevia-trace",
  "xorevia-vars",
- "xorevia-ws",
 ]
 
 [[package]]
 name = "xorevia-acl"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fbc4ab0d0ecfdbeeba0bca8efe92da4e91da6bff2cf4971f0832c61f115fa553"
 dependencies = [
  "serde_json",
  "tokio",
@@ -608,59 +237,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "xorevia-app-lyra"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde",
- "serde_json",
- "tokio",
- "xorevia-app-shared",
- "xorevia-lite",
-]
-
-[[package]]
-name = "xorevia-app-shared"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde",
- "serde_json",
- "tokio",
- "xorevia-lite",
-]
-
-[[package]]
-name = "xorevia-compress"
-version = "0.0.1-alpha.1"
-dependencies = [
- "brotli",
- "bytes",
- "flate2",
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-middleware",
-]
-
-[[package]]
 name = "xorevia-core"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41a7a0f322a11fb298855400c23bbe0af37d82f90c14958326c0ec8a89b51cda"
 dependencies = [
  "bytes",
  "memchr",
  "serde",
  "serde_json",
  "tokio",
-]
-
-[[package]]
-name = "xorevia-cors"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-middleware",
- "xorevia-telemetry",
 ]
 
 [[package]]
@@ -668,13 +254,14 @@ name = "xorevia-docs-server"
 version = "0.0.1-alpha.1"
 dependencies = [
  "tokio",
- "xorevia-app-lyra",
  "xorevia-lite",
 ]
 
 [[package]]
 name = "xorevia-guard"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bec17b1cfcde736d85362ac833557a6287f402e79aaec7398f3dfe253ede8d4"
 dependencies = [
  "serde_json",
  "tokio",
@@ -683,19 +270,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "xorevia-gunzip"
-version = "0.0.1-alpha.1"
-dependencies = [
- "brotli",
- "flate2",
- "xorevia-core",
- "xorevia-middleware",
- "xorevia-telemetry",
-]
-
-[[package]]
 name = "xorevia-handler"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4bd276fd1d41c35a1ec0ec0b619a2ff279e1d9a8ae68db9155b7dbb6cc2f4cca"
 dependencies = [
  "bytes",
  "serde",
@@ -706,65 +284,35 @@ dependencies = [
 
 [[package]]
 name = "xorevia-lite"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3558a02d7c472ab47cdb607b60648aa8763c4a066807f09f0c57e68c22ea5c58"
 dependencies = [
  "xorevia",
 ]
 
 [[package]]
-name = "xorevia-mcp"
-version = "0.0.1-alpha.1"
-dependencies = [
- "bytes",
- "getrandom 0.4.3",
- "serde",
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-handler",
-]
-
-[[package]]
 name = "xorevia-middleware"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6951363d46c298e6cd09248e9121dfbb9f4175c45d99ca13ca5cc85cc9995a4c"
 dependencies = [
  "serde_json",
  "tokio",
  "xorevia-core",
-]
-
-[[package]]
-name = "xorevia-panel"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde",
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-handler",
- "xorevia-middleware",
- "xorevia-router",
- "xorevia-telemetry",
-]
-
-[[package]]
-name = "xorevia-ratelimit"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-middleware",
- "xorevia-telemetry",
 ]
 
 [[package]]
 name = "xorevia-regex"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "301f1de90c4c5365d753a8fdbe4039a74221ebd8e3883e1b9b6e29438c09d0a9"
 
 [[package]]
 name = "xorevia-router"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "834268c469a06e59a4f515e6cf63376aa93c8ab2a210b2d8044b228086f6db96"
 dependencies = [
  "serde",
  "serde_json",
@@ -776,7 +324,9 @@ dependencies = [
 
 [[package]]
 name = "xorevia-rt"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a2b3f0d196ed022d5525a1d81d5c3e9182e0e1a5f4c68154a5bb246e88d352cd"
 dependencies = [
  "bytes",
  "memchr",
@@ -785,12 +335,13 @@ dependencies = [
  "xorevia-acl",
  "xorevia-core",
  "xorevia-telemetry",
- "xorevia-tls",
 ]
 
 [[package]]
 name = "xorevia-secure"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f5b3d6727284e7c91f6cf13e6c4ba808c92fe40d24b39550a40e336086b7a95"
 dependencies = [
  "serde_json",
  "tokio",
@@ -800,23 +351,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "xorevia-sse"
-version = "0.0.1-alpha.1"
-dependencies = [
- "bytes",
- "serde",
- "serde_json",
- "tokio",
- "xorevia-core",
-]
-
-[[package]]
 name = "xorevia-static"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a9b18c664db44be4f9cb3ba0f928c8997dd3adf3b41bcb7229d0783c6db4cec"
 dependencies = [
  "bytes",
  "tokio",
- "xorevia-compress",
  "xorevia-core",
  "xorevia-handler",
  "xorevia-telemetry",
@@ -824,62 +365,23 @@ dependencies = [
 
 [[package]]
 name = "xorevia-telemetry"
-version = "0.0.1-alpha.1"
+version = "0.0.1-alpha.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "937c30723c9fa39a7a51b0fbf14c8577d70f9e04e1cad40b8859849a429733fb"
 dependencies = [
  "serde_json",
  "tokio",
  "xorevia-core",
-]
-
-[[package]]
-name = "xorevia-tls"
-version = "0.0.1-alpha.1"
-dependencies = [
- "rustls",
- "rustls-webpki",
- "sha1",
- "tokio",
- "tokio-rustls",
- "xorevia-core",
-]
-
-[[package]]
-name = "xorevia-trace"
-version = "0.0.1-alpha.1"
-dependencies = [
- "serde_json",
- "tokio",
- "xorevia-core",
- "xorevia-middleware",
- "xorevia-telemetry",
 ]
 
 [[package]]
 name = "xorevia-vars"
-version = "0.0.1-alpha.1"
-dependencies = [
- "xorevia-core",
-]
-
-[[package]]
-name = "xorevia-ws"
-version = "0.0.1-alpha.1"
-dependencies = [
- "base64",
- "bytes",
- "sha1",
- "tokio",
- "xorevia-core",
- "xorevia-handler",
- "xorevia-rt",
- "xorevia-telemetry",
-]
-
-[[package]]
-name = "zeroize"
-version = "1.9.1"
+version = "0.0.1-alpha.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
+checksum = "c06a13be0cb6ca1221c849824a85cf2d51c125516e4dc93dde6389084ee32a77"
+dependencies = [
+ "xorevia-core",
+]
 
 [[package]]
 name = "zmij"
